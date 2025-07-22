@@ -1,0 +1,6 @@
+{
+  "flags": {
+    "new-checkout-flow": { "default": true, "rollout": 50 },
+    "dark-mode": { "default": true, "rollout": 100 }
+  }
+}

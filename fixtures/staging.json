@@ -1,0 +1,7 @@
+{
+  "flags": {
+    "new-checkout-flow": { "default": true, "rollout": 100 },
+    "dark-mode": { "default": true, "rollout": 100 },
+    "beta-search": { "default": false, "rollout": 25 }
+  }
+}

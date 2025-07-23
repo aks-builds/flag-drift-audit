@@ -1,0 +1,14 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { loadEnvironmentConfig, loadEnvironments } from "../src/loader.js";
+
+test("loadEnvironmentConfig reads flags and derives env name", () => {
+  const { envName, flags } = loadEnvironmentConfig("fixtures/staging.json");
+  assert.equal(envName, "staging");
+  assert.ok("new-checkout-flow" in flags);
+});
+
+test("loadEnvironments keys by environment name", () => {
+  const envs = loadEnvironments(["fixtures/staging.json", "fixtures/production.json"]);
+  assert.deepEqual(Object.keys(envs).sort(), ["production", "staging"]);
+});

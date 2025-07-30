@@ -4,6 +4,21 @@
   "description": "Compare feature-flag JSON exports across environments and report drift.",
   "type": "module",
   "main": "src/cli.js",
-  "private": true,
-  "license": "MIT"
+  "bin": {
+    "flag-drift-audit": "./bin/flag-drift-audit.js"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "keywords": [
+    "feature-flags",
+    "devops",
+    "cli",
+    "config-drift",
+    "release-engineering"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
 }

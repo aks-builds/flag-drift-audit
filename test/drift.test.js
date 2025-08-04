@@ -19,3 +19,20 @@ test("reports no missing flags when environments match", () => {
   });
   assert.equal(report.missing.length, 0);
 });
+
+test("detects value drift when rollout percentage differs", () => {
+  const report = compareEnvironments({
+    staging: { a: { default: true, rollout: 100 } },
+    production: { a: { default: true, rollout: 50 } },
+  });
+  assert.equal(report.valueDrift.length, 1);
+  assert.equal(report.valueDrift[0].flag, "a");
+});
+
+test("no value drift when definitions match", () => {
+  const report = compareEnvironments({
+    staging: { a: { default: true, rollout: 100 } },
+    production: { a: { default: true, rollout: 100 } },
+  });
+  assert.equal(report.valueDrift.length, 0);
+});

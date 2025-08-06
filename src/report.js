@@ -10,5 +10,15 @@ export function formatConsole(report) {
       lines.push(`  - ${m.flag}: present in [${m.presentIn.join(", ")}], missing from [${m.absentFrom.join(", ")}]`);
     }
   }
+  lines.push("");
+  if (report.valueDrift.length === 0) {
+    lines.push("No value drift.");
+  } else {
+    lines.push(`Value drift (${report.valueDrift.length}):`);
+    for (const d of report.valueDrift) {
+      lines.push(`  - ${d.flag}:`);
+      for (const v of d.values) lines.push(`      ${v.env}: ${JSON.stringify(v.value)}`);
+    }
+  }
   return lines.join("\n");
 }

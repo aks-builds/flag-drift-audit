@@ -22,3 +22,7 @@ export function formatConsole(report) {
   }
   return lines.join("\n");
 }
+
+export function formatJson(report) {
+  return JSON.stringify(report, null, 2);
+}

@@ -1,0 +1,22 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { formatConsole, formatJson } from "../src/report.js";
+import { compareEnvironments } from "../src/drift.js";
+
+const sample = compareEnvironments({
+  staging: { a: { default: true, rollout: 100 }, b: { default: true } },
+  production: { a: { default: true, rollout: 50 } },
+});
+
+test("formatConsole mentions missing and drifted flags", () => {
+  const out = formatConsole(sample);
+  assert.match(out, /Missing flags/);
+  assert.match(out, /Value drift/);
+});
+
+test("formatJson round-trips the report shape", () => {
+  const out = JSON.parse(formatJson(sample));
+  assert.deepEqual(out.envNames.sort(), ["production", "staging"]);
+  assert.equal(out.missing.length, 1);
+  assert.equal(out.valueDrift.length, 1);
+});

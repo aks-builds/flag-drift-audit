@@ -12,3 +12,17 @@ test("loadEnvironments keys by environment name", () => {
   const envs = loadEnvironments(["fixtures/staging.json", "fixtures/production.json"]);
   assert.deepEqual(Object.keys(envs).sort(), ["production", "staging"]);
 });
+
+test("throws a clear error for malformed JSON", () => {
+  assert.throws(
+    () => loadEnvironmentConfig("fixtures/broken/not-json.json"),
+    /Invalid JSON/
+  );
+});
+
+test("throws a clear error for a missing file", () => {
+  assert.throws(
+    () => loadEnvironmentConfig("fixtures/does-not-exist.json"),
+    /Cannot read config file/
+  );
+});

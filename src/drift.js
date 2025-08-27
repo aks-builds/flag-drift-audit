@@ -1,3 +1,5 @@
+const NUMERIC_EPSILON = 1e-9;
+
 export function compareEnvironments(environments) {
   const envNames = Object.keys(environments);
   const allFlagKeys = new Set();
@@ -26,6 +28,26 @@ export function compareEnvironments(environments) {
 }
 
 function hasDrift(flagDefs) {
-  const normalized = flagDefs.map((f) => JSON.stringify(f));
-  return new Set(normalized).size > 1;
+  for (let i = 1; i < flagDefs.length; i++) {
+    if (!definitionsEqual(flagDefs[0], flagDefs[i])) return true;
+  }
+  return false;
+}
+
+function definitionsEqual(a, b) {
+  if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) {
+    return numericSafeEqual(a, b);
+  }
+  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+  for (const key of keys) {
+    if (!numericSafeEqual(a[key], b[key])) return false;
+  }
+  return true;
+}
+
+function numericSafeEqual(a, b) {
+  if (typeof a === "number" && typeof b === "number") {
+    return Math.abs(a - b) < NUMERIC_EPSILON;
+  }
+  return JSON.stringify(a) === JSON.stringify(b);
 }

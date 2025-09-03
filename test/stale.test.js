@@ -1,0 +1,26 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { detectStaleFlags } from "../src/stale.js";
+
+test("flags marked unused are reported as stale", () => {
+  const stale = detectStaleFlags({ staging: { a: { unused: true } } });
+  assert.equal(stale.length, 1);
+  assert.match(stale[0].reasons[0], /unused/);
+});
+
+test("flags older than staleDays are reported as stale", () => {
+  const stale = detectStaleFlags(
+    { staging: { a: { lastModified: "2024-01-01" } } },
+    { staleDays: 30, now: "2024-06-01" }
+  );
+  assert.equal(stale.length, 1);
+  assert.match(stale[0].reasons[0], /unchanged for/);
+});
+
+test("recently modified flags are not stale", () => {
+  const stale = detectStaleFlags(
+    { staging: { a: { lastModified: "2024-05-30" } } },
+    { staleDays: 30, now: "2024-06-01" }
+  );
+  assert.equal(stale.length, 0);
+});

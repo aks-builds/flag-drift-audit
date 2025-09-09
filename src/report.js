@@ -20,6 +20,13 @@ export function formatConsole(report) {
       for (const v of d.values) lines.push(`      ${v.env}: ${JSON.stringify(v.value)}`);
     }
   }
+  if (report.stale && report.stale.length > 0) {
+    lines.push("");
+    lines.push(`Stale/orphaned flags (${report.stale.length}):`);
+    for (const s of report.stale) {
+      lines.push(`  - [${s.env}] ${s.flag}: ${s.reasons.join(", ")}`);
+    }
+  }
   return lines.join("\n");
 }
 

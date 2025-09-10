@@ -1,7 +1,8 @@
 {
   "flags": {
-    "new-checkout-flow": { "default": true, "rollout": 100 },
-    "dark-mode": { "default": true, "rollout": 100 },
-    "beta-search": { "default": false, "rollout": 25 }
+    "new-checkout-flow": { "default": true, "rollout": 100, "lastModified": "2025-08-20" },
+    "dark-mode": { "default": true, "rollout": 100, "lastModified": "2025-06-01" },
+    "beta-search": { "default": false, "rollout": 25, "lastModified": "2025-09-01" },
+    "legacy-cart-v1": { "default": false, "rollout": 0, "unused": true, "lastModified": "2024-11-02" }
   }
 }

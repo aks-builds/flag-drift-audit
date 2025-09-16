@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formatConsole, formatJson } from "../src/report.js";
+import { formatConsole, formatJson, formatMarkdown } from "../src/report.js";
 import { compareEnvironments } from "../src/drift.js";
 
 const sample = compareEnvironments({
@@ -19,4 +19,11 @@ test("formatJson round-trips the report shape", () => {
   assert.deepEqual(out.envNames.sort(), ["production", "staging"]);
   assert.equal(out.missing.length, 1);
   assert.equal(out.valueDrift.length, 1);
+});
+
+test("formatMarkdown renders tables for missing and drifted flags", () => {
+  const out = formatMarkdown(sample);
+  assert.match(out, /## Missing Flags/);
+  assert.match(out, /\| Flag \| Present In \| Absent From \|/);
+  assert.match(out, /## Value Drift/);
 });

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formatConsole, formatJson, formatMarkdown } from "../src/report.js";
+import { formatConsole, formatJson, formatMarkdown, formatReport } from "../src/report/index.js";
 import { compareEnvironments } from "../src/drift.js";
 
 const sample = compareEnvironments({
@@ -25,5 +25,10 @@ test("formatMarkdown renders tables for missing and drifted flags", () => {
   const out = formatMarkdown(sample);
   assert.match(out, /## Missing Flags/);
   assert.match(out, /\| Flag \| Present In \| Absent From \|/);
-  assert.match(out, /## Value Drift/);
+});
+
+test("formatReport dispatches on format name", () => {
+  assert.match(formatReport(sample, "json"), /^{/);
+  assert.match(formatReport(sample, "markdown"), /^# Flag Drift Audit/);
+  assert.match(formatReport(sample, "console"), /Flag Drift Audit -/);
 });

@@ -36,3 +36,9 @@ test("no value drift when definitions match", () => {
   });
   assert.equal(report.valueDrift.length, 0);
 });
+
+test("does not crash when an environment has an empty flag set", () => {
+  const report = compareEnvironments({ staging: {}, production: { a: { default: true } } });
+  assert.equal(report.missing.length, 1);
+  assert.equal(report.missing[0].flag, "a");
+});

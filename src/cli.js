@@ -11,7 +11,9 @@ export function main(argv) {
   const staleDays = staleDaysIndex >= 0 ? Number(argv[staleDaysIndex + 1]) : undefined;
 
   if (files.length < 2) {
-    console.log("Usage: flag-drift-audit [--format console|json|markdown] [--stale-days N] <env1.json> <env2.json> [...]");
+    console.error("Error: provide at least two environment JSON files to compare.");
+    console.log("Usage: flag-drift-audit [--format console|json|markdown] [--stale-days N] <env1.json> <env2.json> [...more envs]");
+    process.exitCode = 1;
     return;
   }
   const environments = loadEnvironments(files);

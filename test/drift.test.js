@@ -42,3 +42,15 @@ test("does not crash when an environment has an empty flag set", () => {
   assert.equal(report.missing.length, 1);
   assert.equal(report.missing[0].flag, "a");
 });
+
+test("supports comparing three or more environments at once", () => {
+  const report = compareEnvironments({
+    staging: { a: { default: true, rollout: 100 } },
+    production: { a: { default: true, rollout: 50 } },
+    development: { a: { default: true, rollout: 100 }, b: { default: true } },
+  });
+  assert.equal(report.envNames.length, 3);
+  assert.equal(report.missing.length, 1);
+  assert.deepEqual(report.missing[0].absentFrom.sort(), ["production", "staging"]);
+  assert.equal(report.valueDrift.length, 1);
+});

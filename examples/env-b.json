@@ -1,0 +1,6 @@
+{
+  "flags": {
+    "checkout-v2": { "default": true, "rollout": 75, "lastModified": "2025-09-15" },
+    "loyalty-points": { "default": false, "rollout": 10, "lastModified": "2025-10-01" }
+  }
+}

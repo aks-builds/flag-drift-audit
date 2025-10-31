@@ -17,16 +17,26 @@ download - this project diffs them properly.
 ## Usage
 
 ```
-flag-drift-audit [--format console|json|markdown] [--stale-days N] <env1.json> <env2.json> [...]
+flag-drift-audit [--format console|json|markdown] [--stale-days N] <env1.json> <env2.json> [...more envs]
 ```
 
-Example:
+Two environments:
 
 ```
 node bin/flag-drift-audit.js fixtures/staging.json fixtures/production.json
 ```
 
+Three or more environments in one run:
+
+```
+node bin/flag-drift-audit.js fixtures/staging.json fixtures/production.json fixtures/development.json
+```
+
+See `examples/` for a worked comparison with its exact expected Markdown
+report.
+
 ## Status
 
-Core drift and stale-flag detection work end to end against fixture
-configs. Console, JSON, and Markdown report formats are supported.
+Core drift and stale-flag detection work end to end against fixture and
+example configs, across two or more environments at once. Console, JSON,
+and Markdown report formats are supported.

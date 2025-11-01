@@ -19,4 +19,4 @@ Environments: env-a, env-b
 
 | Environment | Flag | Reason |
 | --- | --- | --- |
-| env-a | old-banner | marked unused |
+| env-a | old-banner | marked unused, unchanged for 665d |

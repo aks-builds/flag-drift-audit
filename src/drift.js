@@ -1,6 +1,7 @@
 const NUMERIC_EPSILON = 1e-9;
 
-export function compareEnvironments(environments) {
+export function compareEnvironments(environments, opts = {}) {
+  const ignoreKeys = new Set(opts.ignoreKeys ?? []);
   const envNames = Object.keys(environments);
   const allFlagKeys = new Set();
   for (const env of envNames) {
@@ -19,7 +20,7 @@ export function compareEnvironments(environments) {
     }
     if (presentIn.length > 1) {
       const values = presentIn.map((e) => ({ env: e, value: environments[e][flagKey] }));
-      if (hasDrift(values.map((v) => v.value))) {
+      if (hasDrift(values.map((v) => v.value), ignoreKeys)) {
         valueDrift.push({ flag: flagKey, values });
       }
     }
@@ -28,19 +29,20 @@ export function compareEnvironments(environments) {
   return { envNames, missing, valueDrift };
 }
 
-function hasDrift(flagDefs) {
+function hasDrift(flagDefs, ignoreKeys) {
   for (let i = 1; i < flagDefs.length; i++) {
-    if (!definitionsEqual(flagDefs[0], flagDefs[i])) return true;
+    if (!definitionsEqual(flagDefs[0], flagDefs[i], ignoreKeys)) return true;
   }
   return false;
 }
 
-function definitionsEqual(a, b) {
+function definitionsEqual(a, b, ignoreKeys) {
   if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) {
     return numericSafeEqual(a, b);
   }
   const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
   for (const key of keys) {
+    if (ignoreKeys.has(key)) continue;
     if (!numericSafeEqual(a[key], b[key])) return false;
   }
   return true;

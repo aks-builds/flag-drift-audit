@@ -54,3 +54,14 @@ test("supports comparing three or more environments at once", () => {
   assert.deepEqual(report.missing[0].absentFrom.sort(), ["production", "staging"]);
   assert.equal(report.valueDrift.length, 1);
 });
+
+test("--ignore-keys equivalent: opts.ignoreKeys excludes fields from drift comparison", () => {
+  const report = compareEnvironments(
+    {
+      staging: { a: { default: true, lastModified: "2025-01-01" } },
+      production: { a: { default: true, lastModified: "2025-06-01" } },
+    },
+    { ignoreKeys: ["lastModified"] }
+  );
+  assert.equal(report.valueDrift.length, 0);
+});

@@ -2,20 +2,22 @@ import { loadEnvironments } from "./loader.js";
 import { compareEnvironments } from "./drift.js";
 import { detectStaleFlags } from "./stale.js";
 import { formatReport } from "./report/index.js";
+import { loadRcConfig } from "./config.js";
 
-function parseIgnoreKeys(argv) {
+function parseIgnoreKeys(argv, rcIgnoreKeys) {
   const idx = argv.findIndex((a) => a === "--ignore-keys");
-  if (idx < 0) return [];
+  if (idx < 0) return rcIgnoreKeys ?? [];
   return (argv[idx + 1] ?? "").split(",").map((k) => k.trim()).filter(Boolean);
 }
 
 export function main(argv) {
+  const rc = loadRcConfig();
   const files = argv.filter((a) => !a.startsWith("-"));
   const formatArgIndex = argv.findIndex((a) => a === "--format" || a === "-f");
-  const format = formatArgIndex >= 0 ? argv[formatArgIndex + 1] : "console";
+  const format = formatArgIndex >= 0 ? argv[formatArgIndex + 1] : rc.format ?? "console";
   const staleDaysIndex = argv.findIndex((a) => a === "--stale-days");
-  const staleDays = staleDaysIndex >= 0 ? Number(argv[staleDaysIndex + 1]) : undefined;
-  const ignoreKeys = parseIgnoreKeys(argv);
+  const staleDays = staleDaysIndex >= 0 ? Number(argv[staleDaysIndex + 1]) : rc.staleDays;
+  const ignoreKeys = parseIgnoreKeys(argv, rc.ignoreKeys);
 
   if (files.length < 2) {
     console.error("Error: provide at least two environment JSON files to compare.");

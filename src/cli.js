@@ -18,10 +18,11 @@ export function main(argv) {
   const staleDaysIndex = argv.findIndex((a) => a === "--stale-days");
   const staleDays = staleDaysIndex >= 0 ? Number(argv[staleDaysIndex + 1]) : rc.staleDays;
   const ignoreKeys = parseIgnoreKeys(argv, rc.ignoreKeys);
+  const failOnDrift = argv.includes("--fail-on-drift");
 
   if (files.length < 2) {
     console.error("Error: provide at least two environment JSON files to compare.");
-    console.log("Usage: flag-drift-audit [--format console|json|markdown] [--stale-days N] [--ignore-keys a,b] <env1.json> <env2.json> [...more envs]");
+    console.log("Usage: flag-drift-audit [--format console|json|markdown] [--stale-days N] [--ignore-keys a,b] [--fail-on-drift] <env1.json> <env2.json> [...more envs]");
     process.exitCode = 1;
     return;
   }
@@ -30,4 +31,9 @@ export function main(argv) {
   const stale = detectStaleFlags(environments, { staleDays });
   const report = { ...drift, stale };
   console.log(formatReport(report, format));
+
+  const hasDrift = drift.missing.length > 0 || drift.valueDrift.length > 0;
+  if (failOnDrift && hasDrift) {
+    process.exitCode = 2;
+  }
 }

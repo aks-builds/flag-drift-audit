@@ -1,0 +1,27 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+
+function run(args) {
+  try {
+    const stdout = execFileSync("node", ["bin/flag-drift-audit.js", ...args], { encoding: "utf8" });
+    return { code: 0, stdout };
+  } catch (err) {
+    return { code: err.status, stdout: err.stdout ?? "" };
+  }
+}
+
+test("exits 0 when there is no drift", () => {
+  const { code } = run(["--fail-on-drift", "fixtures/staging.json", "fixtures/staging.json"]);
+  assert.equal(code, 0);
+});
+
+test("exits 2 when --fail-on-drift is set and drift exists", () => {
+  const { code } = run(["--fail-on-drift", "fixtures/staging.json", "fixtures/production.json"]);
+  assert.equal(code, 2);
+});
+
+test("exits 1 when fewer than two files are provided", () => {
+  const { code } = run(["fixtures/staging.json"]);
+  assert.equal(code, 1);
+});

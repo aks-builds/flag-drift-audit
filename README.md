@@ -40,3 +40,13 @@ report.
 Core drift and stale-flag detection work end to end against fixture and
 example configs, across two or more environments at once. Console, JSON,
 and Markdown report formats are supported.
+
+## CI usage
+
+Gate a pipeline on flag drift with `--fail-on-drift`, which sets exit code
+`2` when any missing or drifted flags are found (`1` on usage errors, `0`
+when clean):
+
+```
+flag-drift-audit --fail-on-drift staging.json production.json || exit 1
+```

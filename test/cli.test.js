@@ -25,3 +25,8 @@ test("exits 1 when fewer than two files are provided", () => {
   const { code } = run(["fixtures/staging.json"]);
   assert.equal(code, 1);
 });
+
+test("reports a clear argument error for an unknown flag", () => {
+  const { code } = run(["--bogus-flag", "fixtures/staging.json", "fixtures/production.json"]);
+  assert.equal(code, 1);
+});

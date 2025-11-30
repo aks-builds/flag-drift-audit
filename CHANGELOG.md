@@ -5,6 +5,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2025-11-30
+
+### Added
+
+- `--ignore-keys` CLI flag and `.flagdriftrc` config file support
+- `--fail-on-drift` flag with exit code 2 for CI gating
+- Config shape validator flagging out-of-range rollout percentages
+- CLI argument parsing rewritten on `node:util` `parseArgs`
+
 ## [0.2.0] - 2025-09-30
 
 ### Added

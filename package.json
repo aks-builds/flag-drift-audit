@@ -1,6 +1,6 @@
 {
   "name": "flag-drift-audit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Compare feature-flag JSON exports across environments and report drift.",
   "type": "module",
   "main": "src/cli.js",

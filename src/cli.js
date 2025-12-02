@@ -16,6 +16,7 @@ export function main(argv) {
         "stale-days": { type: "string" },
         "ignore-keys": { type: "string" },
         "fail-on-drift": { type: "boolean", default: false },
+        "no-color": { type: "boolean", default: false },
       },
       allowPositionals: true,
     }));
@@ -25,6 +26,8 @@ export function main(argv) {
     return;
   }
 
+  if (values["no-color"]) process.env.NO_COLOR = "1";
+
   const format = values.format ?? rc.format ?? "console";
   const staleDays = values["stale-days"] !== undefined ? Number(values["stale-days"]) : rc.staleDays;
   const ignoreKeys = values["ignore-keys"]
@@ -33,7 +36,7 @@ export function main(argv) {
 
   if (positionals.length < 2) {
     console.error("Error: provide at least two environment JSON files to compare.");
-    console.log("Usage: flag-drift-audit [--format console|json|markdown] [--stale-days N] [--ignore-keys a,b] [--fail-on-drift] <env1.json> <env2.json> [...more envs]");
+    console.log("Usage: flag-drift-audit [--format console|json|markdown] [--stale-days N] [--ignore-keys a,b] [--fail-on-drift] [--no-color] <env1.json> <env2.json> [...more envs]");
     process.exitCode = 1;
     return;
   }

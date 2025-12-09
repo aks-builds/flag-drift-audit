@@ -33,5 +33,7 @@ export function formatConsole(report) {
       lines.push(`  - [${s.env}] ${s.flag}: ${s.reasons.join(", ")}`);
     }
   }
+  lines.push("");
+  lines.push(`Summary: ${report.missing.length} missing, ${report.valueDrift.length} drifted, ${report.stale?.length ?? 0} stale`);
   return lines.join("\n");
 }

@@ -32,3 +32,8 @@ test("formatReport dispatches on format name", () => {
   assert.match(formatReport(sample, "markdown"), /^# Flag Drift Audit/);
   assert.match(formatReport(sample, "console"), /Flag Drift Audit -/);
 });
+
+test("formatConsole ends with a one-line summary of counts", () => {
+  const out = formatConsole(sample);
+  assert.match(out, /Summary: 1 missing, 1 drifted, \d+ stale/);
+});

@@ -13,9 +13,12 @@ export function detectStaleFlags(environments, opts = {}) {
       const reasons = [];
       if (def.unused === true) reasons.push("marked unused");
       if (def.lastModified) {
-        const ageDays = (now - new Date(def.lastModified)) / (1000 * 60 * 60 * 24);
-        if (Number.isFinite(ageDays) && ageDays >= staleDays) {
-          reasons.push(`unchanged for ${Math.floor(ageDays)}d`);
+        const parsed = new Date(def.lastModified);
+        if (!Number.isNaN(parsed.getTime())) {
+          const ageDays = (now - parsed) / (1000 * 60 * 60 * 24);
+          if (ageDays >= staleDays) {
+            reasons.push(`unchanged for ${Math.floor(ageDays)}d`);
+          }
         }
       }
       if (reasons.length > 0) {

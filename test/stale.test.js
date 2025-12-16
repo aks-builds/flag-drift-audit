@@ -24,3 +24,10 @@ test("recently modified flags are not stale", () => {
   );
   assert.equal(stale.length, 0);
 });
+
+test("ignores an invalid lastModified string instead of throwing", () => {
+  assert.doesNotThrow(() => {
+    const stale = detectStaleFlags({ staging: { a: { lastModified: "not-a-date" } } });
+    assert.equal(stale.length, 0);
+  });
+});

@@ -50,3 +50,8 @@ when clean):
 ```
 flag-drift-audit --fail-on-drift staging.json production.json || exit 1
 ```
+
+## Badges
+
+CI status and npm version badges will be added here once the package is
+published (tracked in CHANGELOG under Unreleased).

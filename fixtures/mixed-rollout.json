@@ -1,0 +1,6 @@
+{
+  "flags": {
+    "numeric-rollout": { "default": true, "rollout": 50 },
+    "object-rollout": { "default": true, "rollout": { "percentage": 50, "strategy": "gradual" } }
+  }
+}

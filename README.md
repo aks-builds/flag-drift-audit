@@ -55,3 +55,6 @@ flag-drift-audit --fail-on-drift staging.json production.json || exit 1
 
 CI status and npm version badges will be added here once the package is
 published (tracked in CHANGELOG under Unreleased).
+
+![CI](https://github.com/aks-builds/flag-drift-audit/actions/workflows/ci.yml/badge.svg)
+![npm version](https://img.shields.io/npm/v/flag-drift-audit)

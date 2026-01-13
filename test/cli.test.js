@@ -30,3 +30,9 @@ test("reports a clear argument error for an unknown flag", () => {
   const { code } = run(["--bogus-flag", "fixtures/staging.json", "fixtures/production.json"]);
   assert.equal(code, 1);
 });
+
+test("markdown format produces a report starting with a top-level heading", () => {
+  const { stdout, code } = run(["--format", "markdown", "fixtures/staging.json", "fixtures/production.json"]);
+  assert.equal(code, 0);
+  assert.match(stdout, /^# Flag Drift Audit/);
+});

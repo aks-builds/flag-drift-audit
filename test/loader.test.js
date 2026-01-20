@@ -26,3 +26,8 @@ test("throws a clear error for a missing file", () => {
     /Cannot read config file/
   );
 });
+
+test("fixture files parse regardless of checkout line-ending normalization", () => {
+  const envs = loadEnvironments(["fixtures/development.json"]);
+  assert.ok(Object.keys(envs.development).length > 0);
+});

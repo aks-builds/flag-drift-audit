@@ -1,9 +1,18 @@
 import { parseArgs } from "node:util";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { loadEnvironments } from "./loader.js";
 import { compareEnvironments } from "./drift.js";
 import { detectStaleFlags } from "./stale.js";
 import { formatReport } from "./report/index.js";
 import { loadRcConfig } from "./config.js";
+import { HELP_TEXT } from "./help.js";
+
+function readPackageVersion() {
+  const pkgPath = new URL("../package.json", import.meta.url);
+  const pkg = JSON.parse(readFileSync(fileURLToPath(pkgPath), "utf8"));
+  return pkg.version;
+}
 
 export function main(argv) {
   const rc = loadRcConfig();
@@ -17,12 +26,23 @@ export function main(argv) {
         "ignore-keys": { type: "string" },
         "fail-on-drift": { type: "boolean", default: false },
         "no-color": { type: "boolean", default: false },
+        version: { type: "boolean", short: "v", default: false },
+        help: { type: "boolean", short: "h", default: false },
       },
       allowPositionals: true,
     }));
   } catch (err) {
     console.error(`Argument error: ${err.message}`);
     process.exitCode = 1;
+    return;
+  }
+
+  if (values.version) {
+    console.log(readPackageVersion());
+    return;
+  }
+  if (values.help || positionals.length === 0) {
+    console.log(HELP_TEXT);
     return;
   }
 
@@ -36,7 +56,7 @@ export function main(argv) {
 
   if (positionals.length < 2) {
     console.error("Error: provide at least two environment JSON files to compare.");
-    console.log("Usage: flag-drift-audit [--format console|json|markdown] [--stale-days N] [--ignore-keys a,b] [--fail-on-drift] [--no-color] <env1.json> <env2.json> [...more envs]");
+    console.log(HELP_TEXT);
     process.exitCode = 1;
     return;
   }

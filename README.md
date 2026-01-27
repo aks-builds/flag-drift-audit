@@ -58,3 +58,11 @@ published (tracked in CHANGELOG under Unreleased).
 
 ![CI](https://github.com/aks-builds/flag-drift-audit/actions/workflows/ci.yml/badge.svg)
 ![npm version](https://img.shields.io/npm/v/flag-drift-audit)
+
+## Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| 0 | No usage error; drift may or may not have been found |
+| 1 | Usage error (bad arguments, fewer than two files, unreadable/invalid config) |
+| 2 | `--fail-on-drift` was set and drift or missing flags were found |

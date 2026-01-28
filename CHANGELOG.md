@@ -5,11 +5,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-01-29
+
+### Added
+
+- `--help` / `-h` and `--version` / `-v` flags, reading version from package.json
+- npm publish workflow triggered on tag push
+- CI and npm version badges, exit-code reference table in README
+
+### Fixed
+
+- CRLF line endings on Windows checkouts no longer risk breaking fixture JSON parsing
+
 ## [0.3.1] - 2025-12-30
 
 ### Fixed
 
 - `detectStaleFlags` no longer throws on an invalid `lastModified` string
+
 ## [0.3.0] - 2025-11-30
 
 ### Added

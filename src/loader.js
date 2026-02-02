@@ -1,5 +1,5 @@
-import { readFileSync } from "node:fs";
-import { basename } from "node:path";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { basename, join } from "node:path";
 
 export function loadEnvironmentConfig(filePath) {
   let raw;
@@ -18,9 +18,27 @@ export function loadEnvironmentConfig(filePath) {
   return { envName, flags: parsed.flags ?? parsed };
 }
 
+function expandDirectory(dirPath) {
+  return readdirSync(dirPath)
+    .filter((name) => name.toLowerCase().endsWith(".json"))
+    .map((name) => join(dirPath, name));
+}
+
+export function resolveInputPaths(paths) {
+  const resolved = [];
+  for (const p of paths) {
+    if (statSync(p).isDirectory()) {
+      resolved.push(...expandDirectory(p));
+    } else {
+      resolved.push(p);
+    }
+  }
+  return resolved;
+}
+
 export function loadEnvironments(filePaths) {
   const environments = {};
-  for (const filePath of filePaths) {
+  for (const filePath of resolveInputPaths(filePaths)) {
     const { envName, flags } = loadEnvironmentConfig(filePath);
     environments[envName] = flags;
   }

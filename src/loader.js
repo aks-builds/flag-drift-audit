@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { basename, join } from "node:path";
+import { basename, join, sep } from "node:path";
 
 export function loadEnvironmentConfig(filePath) {
   let raw;
@@ -21,7 +21,7 @@ export function loadEnvironmentConfig(filePath) {
 function expandDirectory(dirPath) {
   return readdirSync(dirPath)
     .filter((name) => name.toLowerCase().endsWith(".json"))
-    .map((name) => join(dirPath, name));
+    .map((name) => join(dirPath, name).split(sep).join("/"));
 }
 
 export function resolveInputPaths(paths) {

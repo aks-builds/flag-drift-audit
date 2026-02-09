@@ -11,3 +11,8 @@ test("loadEnvironments accepts a directory argument", () => {
   const envs = loadEnvironments(["fixtures/envdir"]);
   assert.deepEqual(Object.keys(envs).sort(), ["production", "staging"]);
 });
+
+test("resolveInputPaths returns an empty list for a directory with no JSON files", () => {
+  const resolved = resolveInputPaths(["fixtures/emptydir"]);
+  assert.equal(resolved.length, 0);
+});

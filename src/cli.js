@@ -14,23 +14,54 @@ function readPackageVersion() {
   return pkg.version;
 }
 
+function parseCliArgs(argv) {
+  return parseArgs({
+    args: argv,
+    options: {
+      format: { type: "string", short: "f" },
+      "stale-days": { type: "string" },
+      "ignore-keys": { type: "string" },
+      "fail-on-drift": { type: "boolean", default: false },
+      "no-color": { type: "boolean", default: false },
+      version: { type: "boolean", short: "v", default: false },
+      help: { type: "boolean", short: "h", default: false },
+    },
+    allowPositionals: true,
+  });
+}
+
+function audit(positionals, values, rc) {
+  if (values["no-color"]) process.env.NO_COLOR = "1";
+
+  const format = values.format ?? rc.format ?? "console";
+  const staleDays = values["stale-days"] !== undefined ? Number(values["stale-days"]) : rc.staleDays;
+  const ignoreKeys = values["ignore-keys"]
+    ? values["ignore-keys"].split(",").map((k) => k.trim()).filter(Boolean)
+    : rc.ignoreKeys ?? [];
+
+  if (positionals.length < 2) {
+    console.error("Error: provide at least two environment JSON files (or directories) to compare.");
+    console.log(HELP_TEXT);
+    process.exitCode = 1;
+    return;
+  }
+  const environments = loadEnvironments(positionals);
+  const drift = compareEnvironments(environments, { ignoreKeys });
+  const stale = detectStaleFlags(environments, { staleDays });
+  const report = { ...drift, stale };
+  console.log(formatReport(report, format));
+
+  const hasDrift = drift.missing.length > 0 || drift.valueDrift.length > 0;
+  if (values["fail-on-drift"] && hasDrift) {
+    process.exitCode = 2;
+  }
+}
+
 export function main(argv) {
   const rc = loadRcConfig();
   let values, positionals;
   try {
-    ({ values, positionals } = parseArgs({
-      args: argv,
-      options: {
-        format: { type: "string", short: "f" },
-        "stale-days": { type: "string" },
-        "ignore-keys": { type: "string" },
-        "fail-on-drift": { type: "boolean", default: false },
-        "no-color": { type: "boolean", default: false },
-        version: { type: "boolean", short: "v", default: false },
-        help: { type: "boolean", short: "h", default: false },
-      },
-      allowPositionals: true,
-    }));
+    ({ values, positionals } = parseCliArgs(argv));
   } catch (err) {
     console.error(`Argument error: ${err.message}`);
     process.exitCode = 1;
@@ -46,28 +77,5 @@ export function main(argv) {
     return;
   }
 
-  if (values["no-color"]) process.env.NO_COLOR = "1";
-
-  const format = values.format ?? rc.format ?? "console";
-  const staleDays = values["stale-days"] !== undefined ? Number(values["stale-days"]) : rc.staleDays;
-  const ignoreKeys = values["ignore-keys"]
-    ? values["ignore-keys"].split(",").map((k) => k.trim()).filter(Boolean)
-    : rc.ignoreKeys ?? [];
-
-  if (positionals.length < 2) {
-    console.error("Error: provide at least two environment JSON files to compare.");
-    console.log(HELP_TEXT);
-    process.exitCode = 1;
-    return;
-  }
-  const environments = loadEnvironments(positionals);
-  const drift = compareEnvironments(environments, { ignoreKeys });
-  const stale = detectStaleFlags(environments, { staleDays });
-  const report = { ...drift, stale };
-  console.log(formatReport(report, format));
-
-  const hasDrift = drift.missing.length > 0 || drift.valueDrift.length > 0;
-  if (values["fail-on-drift"] && hasDrift) {
-    process.exitCode = 2;
-  }
+  audit(positionals, values, rc);
 }

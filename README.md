@@ -66,3 +66,12 @@ published (tracked in CHANGELOG under Unreleased).
 | 0 | No usage error; drift may or may not have been found |
 | 1 | Usage error (bad arguments, fewer than two files, unreadable/invalid config) |
 | 2 | `--fail-on-drift` was set and drift or missing flags were found |
+
+## Directory input
+
+Instead of listing files, point at a directory of exports and each
+`*.json` file inside becomes one environment:
+
+```
+flag-drift-audit ./flag-exports/
+```

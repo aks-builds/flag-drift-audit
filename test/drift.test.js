@@ -65,3 +65,12 @@ test("--ignore-keys equivalent: opts.ignoreKeys excludes fields from drift compa
   );
   assert.equal(report.valueDrift.length, 0);
 });
+
+test("an environment with zero flags only produces missing entries, no crash", () => {
+  const report = compareEnvironments({
+    empty: {},
+    staging: { a: { default: true } },
+  });
+  assert.equal(report.missing.length, 1);
+  assert.equal(report.valueDrift.length, 0);
+});

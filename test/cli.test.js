@@ -36,3 +36,9 @@ test("markdown format produces a report starting with a top-level heading", () =
   assert.equal(code, 0);
   assert.match(stdout, /^# Flag Drift Audit/);
 });
+
+test("prints a descriptive error when only one environment is provided", () => {
+  const { code, stdout } = run(["fixtures/staging.json"]);
+  assert.equal(code, 1);
+  assert.match(stdout, /Usage:/);
+});

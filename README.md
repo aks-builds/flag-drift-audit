@@ -75,3 +75,12 @@ Instead of listing files, point at a directory of exports and each
 ```
 flag-drift-audit ./flag-exports/
 ```
+
+## Troubleshooting
+
+- **"Cannot read config file"** - the path does not exist or is not
+  readable; check for typos or permissions.
+- **"Invalid JSON in ..."** - the file is not valid JSON; open it in an
+  editor with JSON linting to find the exact syntax error.
+- **Directory produced 0 environments** - the directory has no JSON
+  files directly inside it (subdirectories are not scanned recursively).

@@ -21,3 +21,16 @@ test("validateEnvironment prefixes errors with the environment name", () => {
   const errors = validateEnvironment("staging", { a: { rollout: -1 } });
   assert.match(errors[0], /^\[staging\]/);
 });
+
+test("rejects a flag definition that is not an object", () => {
+  const errors = validateFlagDefinition("a", "not-an-object");
+  assert.equal(errors.length, 1);
+});
+
+test("validateEnvironments aggregates errors across all environments", () => {
+  const errors = validateEnvironments({
+    staging: { a: { rollout: -5 } },
+    production: { b: { rollout: 200 } },
+  });
+  assert.equal(errors.length, 2);
+});

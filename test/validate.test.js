@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { validateFlagDefinition, validateEnvironment } from "../src/validate.js";
+import { validateFlagDefinition, validateEnvironment, validateEnvironments } from "../src/validate.js";
 
 test("flags a negative rollout percentage as invalid", () => {
   const errors = validateFlagDefinition("a", { rollout: -10 });

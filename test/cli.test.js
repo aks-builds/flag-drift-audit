@@ -5,9 +5,9 @@ import { execFileSync } from "node:child_process";
 function run(args) {
   try {
     const stdout = execFileSync("node", ["bin/flag-drift-audit.js", ...args], { encoding: "utf8" });
-    return { code: 0, stdout };
+    return { code: 0, stdout, stderr: "" };
   } catch (err) {
-    return { code: err.status, stdout: err.stdout ?? "" };
+    return { code: err.status, stdout: err.stdout ?? "", stderr: err.stderr ?? "" };
   }
 }
 
@@ -50,7 +50,7 @@ test("--strict exits 1 when a config file has an out-of-range rollout", () => {
 });
 
 test("--strict exits 1 and reports the offending flag for an invalid rollout", () => {
-  const { code, stdout } = run(["--strict", "fixtures/invalid/bad-rollout.json", "fixtures/staging.json"]);
+  const { code, stderr } = run(["--strict", "fixtures/invalid/bad-rollout.json", "fixtures/staging.json"]);
   assert.equal(code, 1);
-  assert.match(stdout, /broken/);
+  assert.match(stderr, /broken/);
 });

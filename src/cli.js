@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { loadEnvironments } from "./loader.js";
 import { compareEnvironments } from "./drift.js";
 import { detectStaleFlags } from "./stale.js";
+import { validateEnvironments } from "./validate.js";
 import { formatReport } from "./report/index.js";
 import { loadRcConfig } from "./config.js";
 import { HELP_TEXT } from "./help.js";
@@ -23,6 +24,7 @@ function parseCliArgs(argv) {
       "ignore-keys": { type: "string" },
       "fail-on-drift": { type: "boolean", default: false },
       "no-color": { type: "boolean", default: false },
+      strict: { type: "boolean", default: false },
       version: { type: "boolean", short: "v", default: false },
       help: { type: "boolean", short: "h", default: false },
     },
@@ -46,6 +48,17 @@ function audit(positionals, values, rc) {
     return;
   }
   const environments = loadEnvironments(positionals);
+
+  if (values.strict) {
+    const errors = validateEnvironments(environments);
+    if (errors.length > 0) {
+      console.error("Strict validation failed:");
+      for (const e of errors) console.error(`  - ${e}`);
+      process.exitCode = 1;
+      return;
+    }
+  }
+
   const drift = compareEnvironments(environments, { ignoreKeys });
   const stale = detectStaleFlags(environments, { staleDays });
   const report = { ...drift, stale };

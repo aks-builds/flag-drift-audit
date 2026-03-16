@@ -43,14 +43,21 @@ function definitionsEqual(a, b, ignoreKeys) {
   const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
   for (const key of keys) {
     if (ignoreKeys.has(key)) continue;
-    if (!numericSafeEqual(a[key], b[key])) return false;
+    if (!deepEqual(a[key], b[key])) return false;
   }
   return true;
 }
 
-function numericSafeEqual(a, b) {
+function deepEqual(a, b) {
   if (typeof a === "number" && typeof b === "number") {
     return Math.abs(a - b) < NUMERIC_EPSILON;
+  }
+  if (typeof a === "object" && typeof b === "object" && a !== null && b !== null && !Array.isArray(a) && !Array.isArray(b)) {
+    const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+    for (const key of keys) {
+      if (!deepEqual(a[key], b[key])) return false;
+    }
+    return true;
   }
   return JSON.stringify(a) === JSON.stringify(b);
 }

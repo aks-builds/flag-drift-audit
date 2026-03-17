@@ -74,3 +74,19 @@ test("an environment with zero flags only produces missing entries, no crash", (
   assert.equal(report.missing.length, 1);
   assert.equal(report.valueDrift.length, 0);
 });
+
+test("nested rollout objects with the same keys in different order are not drift", () => {
+  const report = compareEnvironments({
+    staging: { a: { rollout: { percentage: 50, strategy: "gradual" } } },
+    production: { a: { rollout: { strategy: "gradual", percentage: 50 } } },
+  });
+  assert.equal(report.valueDrift.length, 0);
+});
+
+test("nested rollout objects with different values are drift", () => {
+  const report = compareEnvironments({
+    staging: { a: { rollout: { percentage: 50, strategy: "gradual" } } },
+    production: { a: { rollout: { percentage: 90, strategy: "gradual" } } },
+  });
+  assert.equal(report.valueDrift.length, 1);
+});

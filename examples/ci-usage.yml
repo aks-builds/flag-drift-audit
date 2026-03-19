@@ -1,0 +1,15 @@
+# Example: gate a PR on feature-flag drift between staging and production.
+name: Flag Drift Check
+
+on:
+  pull_request:
+
+jobs:
+  flag-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npx flag-drift-audit --fail-on-drift --format markdown flags/staging.json flags/production.json

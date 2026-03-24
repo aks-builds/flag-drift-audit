@@ -84,3 +84,6 @@ flag-drift-audit ./flag-exports/
   editor with JSON linting to find the exact syntax error.
 - **Directory produced 0 environments** - the directory has no JSON
   files directly inside it (subdirectories are not scanned recursively).
+
+See `examples/ci-usage.yml` for a copy-pasteable GitHub Actions job that
+fails a pull request when flag drift is detected.

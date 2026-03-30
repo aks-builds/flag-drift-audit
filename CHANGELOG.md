@@ -5,6 +5,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-03-31
+
+### Added
+
+- `--strict` flag validating flag shape (out-of-range rollout percentages, non-object definitions)
+- `examples/ci-usage.yml` sample GitHub Actions job
+
+### Fixed
+
+- Nested rollout object comparison now does a real deep-equal instead of relying on key iteration order
+
+## [0.4.1] - 2026-02-28
+
+### Fixed
+
+- Directory input expansion now normalizes path separators on Windows
+- Clearer error messaging when fewer than two environments are provided
+
 ## [0.4.0] - 2026-01-29
 
 ### Added

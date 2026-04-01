@@ -37,3 +37,9 @@ test("formatConsole ends with a one-line summary of counts", () => {
   const out = formatConsole(sample);
   assert.match(out, /Summary: 1 missing, 1 drifted, \d+ stale/);
 });
+
+test("formatMarkdown renders a table row per environment for a drifted flag", () => {
+  const out = formatMarkdown(sample);
+  const rows = out.split("\n").filter((l) => l.startsWith("| a |"));
+  assert.equal(rows.length, 1);
+});

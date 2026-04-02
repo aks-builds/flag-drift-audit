@@ -1,5 +1,5 @@
 import { parseArgs } from "node:util";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { loadEnvironments } from "./loader.js";
 import { compareEnvironments } from "./drift.js";
@@ -20,6 +20,7 @@ function parseCliArgs(argv) {
     args: argv,
     options: {
       format: { type: "string", short: "f" },
+      output: { type: "string", short: "o" },
       "stale-days": { type: "string" },
       "ignore-keys": { type: "string" },
       "fail-on-drift": { type: "boolean", default: false },
@@ -62,7 +63,13 @@ function audit(positionals, values, rc) {
   const drift = compareEnvironments(environments, { ignoreKeys });
   const stale = detectStaleFlags(environments, { staleDays });
   const report = { ...drift, stale };
-  console.log(formatReport(report, format));
+  const output = formatReport(report, format);
+
+  if (values.output) {
+    writeFileSync(values.output, output.endsWith("\n") ? output : `${output}\n`);
+  } else {
+    console.log(output);
+  }
 
   const hasDrift = drift.missing.length > 0 || drift.valueDrift.length > 0;
   if (values["fail-on-drift"] && hasDrift) {

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { readFileSync, rmSync } from "node:fs";
 
 function run(args) {
   try {
@@ -53,4 +54,13 @@ test("--strict exits 1 and reports the offending flag for an invalid rollout", (
   const { code, stderr } = run(["--strict", "fixtures/invalid/bad-rollout.json", "fixtures/staging.json"]);
   assert.equal(code, 1);
   assert.match(stderr, /broken/);
+});
+
+test("--output writes the report to a file instead of stdout", () => {
+  const outPath = ".tmp-cli-output.md";
+  const { stdout } = run(["--output", outPath, "--format", "markdown", "fixtures/staging.json", "fixtures/production.json"]);
+  assert.equal(stdout.trim(), "");
+  const written = readFileSync(outPath, "utf8");
+  assert.match(written, /^# Flag Drift Audit/);
+  rmSync(outPath);
 });

@@ -29,7 +29,7 @@ export function formatMarkdown(report) {
     lines.push("| --- | --- | --- |");
     for (const d of report.valueDrift) {
       for (const v of d.values) {
-        lines.push(`| ${escapePipe(d.flag)} | ${v.env} | ${escapePipe(JSON.stringify(v.value))} |`);
+        lines.push(`| ${escapePipe(d.flag)} | ${escapePipe(v.env)} | ${escapePipe(JSON.stringify(v.value))} |`);
       }
     }
   }
@@ -43,7 +43,7 @@ export function formatMarkdown(report) {
       lines.push("| Environment | Flag | Reason |");
       lines.push("| --- | --- | --- |");
       for (const s of report.stale) {
-        lines.push(`| ${s.env} | ${escapePipe(s.flag)} | ${s.reasons.join(", ")} |`);
+        lines.push(`| ${escapePipe(s.env)} | ${escapePipe(s.flag)} | ${s.reasons.join(", ")} |`);
       }
     }
   }

@@ -43,3 +43,13 @@ test("formatMarkdown renders a table row per environment for a drifted flag", ()
   const rows = out.split("\n").filter((l) => l.startsWith("| a |"));
   assert.equal(rows.length, 1);
 });
+
+test("formatMarkdown escapes pipe characters that appear in flag or env names", () => {
+  const withPipe = compareEnvironments({
+    "staging|canary": { "weird|flag": { default: true } },
+    production: {},
+  });
+  const out = formatMarkdown(withPipe);
+  assert.match(out, /staging\\\|canary/);
+  assert.match(out, /weird\\\|flag/);
+});

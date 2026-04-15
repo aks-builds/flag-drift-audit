@@ -16,7 +16,7 @@ export function formatMarkdown(report) {
     lines.push("| Flag | Present In | Absent From |");
     lines.push("| --- | --- | --- |");
     for (const m of report.missing) {
-      lines.push(`| ${escapePipe(m.flag)} | ${m.presentIn.join(", ")} | ${m.absentFrom.join(", ")} |`);
+      lines.push(`| ${escapePipe(m.flag)} | ${escapePipe(m.presentIn.join(", "))} | ${escapePipe(m.absentFrom.join(", "))} |`);
     }
   }
   lines.push("");

@@ -4,13 +4,13 @@ import { formatMarkdown } from "./markdown.js";
 
 export { formatConsole, formatJson, formatMarkdown };
 
-export function formatReport(report, format) {
-  switch (format) {
-    case "json":
-      return formatJson(report);
-    case "markdown":
-      return formatMarkdown(report);
-    default:
-      return formatConsole(report);
-  }
+const FORMATTERS = {
+  console: formatConsole,
+  json: formatJson,
+  markdown: formatMarkdown,
+};
+
+export function formatReport(report, format = "console") {
+  const formatter = FORMATTERS[format] ?? FORMATTERS.console;
+  return formatter(report);
 }

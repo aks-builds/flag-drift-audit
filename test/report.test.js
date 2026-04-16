@@ -38,10 +38,10 @@ test("formatConsole ends with a one-line summary of counts", () => {
   assert.match(out, /Summary: 1 missing, 1 drifted, \d+ stale/);
 });
 
-test("formatMarkdown renders a table row per environment for a drifted flag", () => {
+test("formatMarkdown renders one table row per environment for a drifted flag", () => {
   const out = formatMarkdown(sample);
   const rows = out.split("\n").filter((l) => l.startsWith("| a |"));
-  assert.equal(rows.length, 1);
+  assert.equal(rows.length, 2);
 });
 
 test("formatMarkdown escapes pipe characters that appear in flag or env names", () => {

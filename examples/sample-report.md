@@ -19,4 +19,8 @@ Environments: env-a, env-b
 
 | Environment | Flag | Reason |
 | --- | --- | --- |
-| env-a | old-banner | marked unused, unchanged for 848d |
+| env-a | checkout-v2 | unchanged for 232d |
+| env-a | loyalty-points | unchanged for 202d |
+| env-a | old-banner | marked unused, unchanged for 841d |
+| env-b | checkout-v2 | unchanged for 218d |
+| env-b | loyalty-points | unchanged for 202d |

@@ -1,7 +1,11 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, join, sep } from "node:path";
 
+const configCache = new Map();
+
 export function loadEnvironmentConfig(filePath) {
+  if (configCache.has(filePath)) return configCache.get(filePath);
+
   let raw;
   try {
     raw = readFileSync(filePath, "utf8");
@@ -15,7 +19,9 @@ export function loadEnvironmentConfig(filePath) {
     throw new Error(`Invalid JSON in "${filePath}": ${err.message}`);
   }
   const envName = basename(filePath).replace(/\.json$/i, "");
-  return { envName, flags: parsed.flags ?? parsed };
+  const result = { envName, flags: parsed.flags ?? parsed };
+  configCache.set(filePath, result);
+  return result;
 }
 
 function expandDirectory(dirPath) {

@@ -87,3 +87,5 @@ flag-drift-audit ./flag-exports/
 
 See `examples/ci-usage.yml` for a copy-pasteable GitHub Actions job that
 fails a pull request when flag drift is detected.
+
+(

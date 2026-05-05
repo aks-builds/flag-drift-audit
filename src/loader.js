@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { basename, join, sep } from "node:path";
 
 const configCache = new Map();
@@ -6,6 +6,9 @@ const configCache = new Map();
 export function loadEnvironmentConfig(filePath) {
   if (configCache.has(filePath)) return configCache.get(filePath);
 
+  if (!existsSync(filePath)) {
+    throw new Error(`Cannot read config file "${filePath}": no such file or directory`);
+  }
   let raw;
   try {
     raw = readFileSync(filePath, "utf8");
@@ -33,6 +36,9 @@ function expandDirectory(dirPath) {
 export function resolveInputPaths(paths) {
   const resolved = [];
   for (const p of paths) {
+    if (!existsSync(p)) {
+      throw new Error(`Cannot read config file "${p}": no such file or directory`);
+    }
     if (statSync(p).isDirectory()) {
       resolved.push(...expandDirectory(p));
     } else {

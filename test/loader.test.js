@@ -31,3 +31,10 @@ test("fixture files parse regardless of checkout line-ending normalization", () 
   const envs = loadEnvironments(["fixtures/development.json"]);
   assert.ok(Object.keys(envs.development).length > 0);
 });
+
+test("gives a clear error (not a stack trace) when a path does not exist at all", () => {
+  assert.throws(
+    () => loadEnvironments(["fixtures/totally-missing.json"]),
+    /no such file or directory/
+  );
+});

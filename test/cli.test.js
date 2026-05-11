@@ -64,3 +64,9 @@ test("--output writes the report to a file instead of stdout", () => {
   assert.match(written, /^# Flag Drift Audit/);
   rmSync(outPath);
 });
+
+test("--version prints the version from package.json", () => {
+  const { stdout } = run(["--version"]);
+  const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+  assert.equal(stdout.trim(), pkg.version);
+});

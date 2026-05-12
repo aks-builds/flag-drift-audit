@@ -70,3 +70,9 @@ test("--version prints the version from package.json", () => {
   const pkg = JSON.parse(readFileSync("package.json", "utf8"));
   assert.equal(stdout.trim(), pkg.version);
 });
+
+test("-v is a shorthand alias for --version", () => {
+  const { stdout } = run(["-v"]);
+  const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+  assert.equal(stdout.trim(), pkg.version);
+});

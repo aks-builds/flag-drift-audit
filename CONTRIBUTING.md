@@ -18,3 +18,15 @@ There are no runtime dependencies, so there is no `npm install` step.
   `node --test test/`).
 - Keep the CLI dependency-free where practical.
 - Update `CHANGELOG.md` under `[Unreleased]` for any user-facing change.
+
+## Running a single test file
+
+```
+node --test test/drift.test.js
+```
+
+## Linting
+
+```
+npx eslint .
+```

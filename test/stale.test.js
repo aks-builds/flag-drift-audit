@@ -31,3 +31,11 @@ test("ignores an invalid lastModified string instead of throwing", () => {
     assert.equal(stale.length, 0);
   });
 });
+
+test("a flag exactly at the staleDays boundary counts as stale", () => {
+  const stale = detectStaleFlags(
+    { staging: { a: { lastModified: "2024-05-02" } } },
+    { staleDays: 30, now: "2024-06-01" }
+  );
+  assert.equal(stale.length, 1);
+});

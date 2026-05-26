@@ -33,7 +33,7 @@ function parseCliArgs(argv) {
   });
 }
 
-function audit(positionals, values, rc) {
+function runAudit(positionals, values, rc) {
   if (values["no-color"]) process.env.NO_COLOR = "1";
 
   const format = values.format ?? rc.format ?? "console";
@@ -48,7 +48,15 @@ function audit(positionals, values, rc) {
     process.exitCode = 1;
     return;
   }
-  const environments = loadEnvironments(positionals);
+
+  let environments;
+  try {
+    environments = loadEnvironments(positionals);
+  } catch (err) {
+    console.error(err.message);
+    process.exitCode = 1;
+    return;
+  }
 
   if (values.strict) {
     const errors = validateEnvironments(environments);
@@ -97,5 +105,5 @@ export function main(argv) {
     return;
   }
 
-  audit(positionals, values, rc);
+  runAudit(positionals, values, rc);
 }

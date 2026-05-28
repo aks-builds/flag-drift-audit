@@ -5,6 +5,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-05-31
+
+### Added
+
+- `--output` flag to write reports to a file
+- JSDoc type definitions for core data shapes
+- `npm run test:coverage` using `node --experimental-test-coverage`
+
+### Fixed
+
+- Missing config files now produce a clean CLI error instead of an uncaught exception
+- Markdown report escapes pipe characters in every column, not just flag names
+
+## [0.6.0] - 2026-04-30
+
+### Added
+
+- Report format registry in `report/index.js`
+- `examples/sample-report.md` snapshot test
+
+### Changed
+
+- Config loading now caches parsed files to avoid redundant reads during `--strict` + audit runs
+
 ## [0.5.0] - 2026-03-31
 
 ### Added

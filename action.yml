@@ -1,0 +1,23 @@
+name: "Flag Drift Audit"
+description: "Compare feature-flag JSON exports across environments and fail on drift."
+inputs:
+  files:
+    description: "Space-separated list of environment JSON files or directories"
+    required: true
+  fail-on-drift:
+    description: "Fail the action if drift is found"
+    required: false
+    default: "true"
+  format:
+    description: "Report format: console, json, or markdown"
+    required: false
+    default: "markdown"
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      run: |
+        node "${{ github.action_path }}/bin/flag-drift-audit.js" \
+          ${{ inputs.fail-on-drift == 'true' && '--fail-on-drift' || '' }} \
+          --format "${{ inputs.format }}" \
+          ${{ inputs.files }}

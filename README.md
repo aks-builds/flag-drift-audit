@@ -89,3 +89,13 @@ See `examples/ci-usage.yml` for a copy-pasteable GitHub Actions job that
 fails a pull request when flag drift is detected.
 
 (
+
+## Use as a GitHub Action
+
+```yaml
+- uses: aks-builds/flag-drift-audit@main
+  with:
+    files: flags/staging.json flags/production.json
+    fail-on-drift: "true"
+    format: markdown
+```

@@ -1,0 +1,10 @@
+{
+  "flags": {
+    "checkout-v3": { "default": true, "rollout": 100, "lastModified": "2026-06-05" },
+    "recommendation-engine-v2": { "default": true, "rollout": 100, "lastModified": "2026-06-05" },
+    "dark-mode-default": { "default": true, "rollout": 100, "lastModified": "2026-01-10" },
+    "loyalty-tier-preview": { "default": true, "rollout": 100, "lastModified": "2026-06-05" },
+    "one-click-refund": { "default": true, "rollout": 100, "lastModified": "2026-04-02" },
+    "internal-debug-overlay": { "default": true, "rollout": 100, "lastModified": "2025-11-01" }
+  }
+}

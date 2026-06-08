@@ -1,0 +1,8 @@
+{
+  "flags": {
+    "checkout-v3": { "default": true, "rollout": 75, "lastModified": "2026-05-22" },
+    "recommendation-engine-v2": { "default": true, "rollout": 50, "lastModified": "2026-05-15" },
+    "dark-mode-default": { "default": true, "rollout": 100, "lastModified": "2026-01-10" },
+    "one-click-refund": { "default": true, "rollout": 100, "lastModified": "2026-04-02" }
+  }
+}

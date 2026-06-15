@@ -3,18 +3,14 @@ const NUMERIC_EPSILON = 1e-9;
 export function compareEnvironments(environments, opts = {}) {
   const ignoreKeys = new Set(opts.ignoreKeys ?? []);
   const envNames = Object.keys(environments);
-  const allFlagKeys = new Set();
-  for (const env of envNames) {
-    const flags = environments[env] ?? {};
-    for (const key of Object.keys(flags)) allFlagKeys.add(key);
-  }
+  const allFlagKeys = collectFlagKeys(environments, envNames);
 
   const missing = [];
   const valueDrift = [];
 
   for (const flagKey of [...allFlagKeys].sort()) {
     const presentIn = envNames.filter((e) => flagKey in (environments[e] ?? {}));
-    const absentFrom = envNames.filter((e) => !(flagKey in (environments[e] ?? {})));
+    const absentFrom = envNames.filter((e) => !presentIn.includes(e));
     if (absentFrom.length > 0) {
       missing.push({ flag: flagKey, presentIn, absentFrom });
     }
@@ -29,16 +25,21 @@ export function compareEnvironments(environments, opts = {}) {
   return { envNames, missing, valueDrift };
 }
 
-function hasDrift(flagDefs, ignoreKeys) {
-  for (let i = 1; i < flagDefs.length; i++) {
-    if (!definitionsEqual(flagDefs[0], flagDefs[i], ignoreKeys)) return true;
+function collectFlagKeys(environments, envNames) {
+  const keys = new Set();
+  for (const env of envNames) {
+    for (const key of Object.keys(environments[env] ?? {})) keys.add(key);
   }
-  return false;
+  return keys;
+}
+
+function hasDrift(flagDefs, ignoreKeys) {
+  return flagDefs.slice(1).some((def) => !definitionsEqual(flagDefs[0], def, ignoreKeys));
 }
 
 function definitionsEqual(a, b, ignoreKeys) {
   if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) {
-    return numericSafeEqual(a, b);
+    return deepEqual(a, b);
   }
   const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
   for (const key of keys) {
@@ -52,12 +53,13 @@ function deepEqual(a, b) {
   if (typeof a === "number" && typeof b === "number") {
     return Math.abs(a - b) < NUMERIC_EPSILON;
   }
-  if (typeof a === "object" && typeof b === "object" && a !== null && b !== null && !Array.isArray(a) && !Array.isArray(b)) {
+  if (isPlainObject(a) && isPlainObject(b)) {
     const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
-    for (const key of keys) {
-      if (!deepEqual(a[key], b[key])) return false;
-    }
-    return true;
+    return [...keys].every((key) => deepEqual(a[key], b[key]));
   }
   return JSON.stringify(a) === JSON.stringify(b);
+}
+
+function isPlainObject(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }

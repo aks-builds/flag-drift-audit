@@ -18,6 +18,7 @@ jobs:
           node-version: 20
           registry-url: "https://registry.npmjs.org"
       - run: npm test
+      - run: npm publish --dry-run
       - run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -33,6 +33,15 @@ function parseCliArgs(argv) {
   });
 }
 
+function writeOutput(output, outputPath) {
+  const withNewline = output.endsWith("\n") ? output : `${output}\n`;
+  if (outputPath) {
+    writeFileSync(outputPath, withNewline);
+  } else {
+    process.stdout.write(withNewline);
+  }
+}
+
 function runAudit(positionals, values, rc) {
   if (values["no-color"]) process.env.NO_COLOR = "1";
 
@@ -71,13 +80,7 @@ function runAudit(positionals, values, rc) {
   const drift = compareEnvironments(environments, { ignoreKeys });
   const stale = detectStaleFlags(environments, { staleDays });
   const report = { ...drift, stale };
-  const output = formatReport(report, format);
-
-  if (values.output) {
-    writeFileSync(values.output, output.endsWith("\n") ? output : `${output}\n`);
-  } else {
-    console.log(output);
-  }
+  writeOutput(formatReport(report, format), values.output);
 
   const hasDrift = drift.missing.length > 0 || drift.valueDrift.length > 0;
   if (values["fail-on-drift"] && hasDrift) {

@@ -76,3 +76,12 @@ test("-v is a shorthand alias for --version", () => {
   const pkg = JSON.parse(readFileSync("package.json", "utf8"));
   assert.equal(stdout.trim(), pkg.version);
 });
+
+test("--output always ends the written file with exactly one trailing newline", () => {
+  const outPath = ".tmp-cli-output-2.json";
+  run(["--output", outPath, "--format", "json", "fixtures/staging.json", "fixtures/production.json"]);
+  const written = readFileSync(outPath, "utf8");
+  assert.ok(written.endsWith("\n"));
+  assert.ok(!written.endsWith("\n\n"));
+  rmSync(outPath);
+});

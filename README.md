@@ -17,7 +17,7 @@ download - this project diffs them properly.
 ## Usage
 
 ```
-flag-drift-audit [--format console|json|markdown] [--stale-days N] <env1.json> <env2.json> [...more envs]
+flag-drift-audit [options] <env1.json|dir> <env2.json|dir> [...more envs]
 ```
 
 Two environments:
@@ -26,20 +26,30 @@ Two environments:
 node bin/flag-drift-audit.js fixtures/staging.json fixtures/production.json
 ```
 
-Three or more environments in one run:
+Three or more environments, or a directory of exports:
 
 ```
 node bin/flag-drift-audit.js fixtures/staging.json fixtures/production.json fixtures/development.json
+node bin/flag-drift-audit.js ./flag-exports/
 ```
 
-See `examples/` for a worked comparison with its exact expected Markdown
-report.
+See `examples/` for worked comparisons with checked-in expected output,
+including a realistic multi-flag, multi-environment scenario in
+`examples/realistic/`.
 
-## Status
+## Options
 
-Core drift and stale-flag detection work end to end against fixture and
-example configs, across two or more environments at once. Console, JSON,
-and Markdown report formats are supported.
+| Flag | Description |
+| --- | --- |
+| `-f, --format <console\|json\|markdown>` | Report format (default: console) |
+| `-o, --output <path>` | Write the report to a file instead of stdout |
+| `--stale-days <N>` | Age threshold for stale flags (default: 90) |
+| `--ignore-keys <a,b>` | Comma-separated flag keys to ignore in drift comparison |
+| `--strict` | Fail if any config has an invalid flag shape |
+| `--fail-on-drift` | Exit with code 2 if drift is found |
+| `--no-color` | Disable ANSI color in console output |
+| `-h, --help` | Show help |
+| `-v, --version` | Show version |
 
 ## CI usage
 
@@ -51,44 +61,7 @@ when clean):
 flag-drift-audit --fail-on-drift staging.json production.json || exit 1
 ```
 
-## Badges
-
-CI status and npm version badges will be added here once the package is
-published (tracked in CHANGELOG under Unreleased).
-
-![CI](https://github.com/aks-builds/flag-drift-audit/actions/workflows/ci.yml/badge.svg)
-![npm version](https://img.shields.io/npm/v/flag-drift-audit)
-
-## Exit codes
-
-| Code | Meaning |
-| --- | --- |
-| 0 | No usage error; drift may or may not have been found |
-| 1 | Usage error (bad arguments, fewer than two files, unreadable/invalid config) |
-| 2 | `--fail-on-drift` was set and drift or missing flags were found |
-
-## Directory input
-
-Instead of listing files, point at a directory of exports and each
-`*.json` file inside becomes one environment:
-
-```
-flag-drift-audit ./flag-exports/
-```
-
-## Troubleshooting
-
-- **"Cannot read config file"** - the path does not exist or is not
-  readable; check for typos or permissions.
-- **"Invalid JSON in ..."** - the file is not valid JSON; open it in an
-  editor with JSON linting to find the exact syntax error.
-- **Directory produced 0 environments** - the directory has no JSON
-  files directly inside it (subdirectories are not scanned recursively).
-
-See `examples/ci-usage.yml` for a copy-pasteable GitHub Actions job that
-fails a pull request when flag drift is detected.
-
-(
+See `examples/ci-usage.yml` for a copy-pasteable GitHub Actions job.
 
 ## Use as a GitHub Action
 
@@ -99,3 +72,39 @@ fails a pull request when flag drift is detected.
     fail-on-drift: "true"
     format: markdown
 ```
+
+## Directory input
+
+Instead of listing files, point at a directory of exports and each
+`*.json` file inside becomes one environment:
+
+```
+flag-drift-audit ./flag-exports/
+```
+
+## Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| 0 | No usage error; drift may or may not have been found |
+| 1 | Usage error (bad arguments, fewer than two files, unreadable/invalid config) |
+| 2 | `--fail-on-drift` was set and drift or missing flags were found |
+
+## Troubleshooting
+
+- **"Cannot read config file"** - the path does not exist or is not
+  readable; check for typos or permissions.
+- **"Invalid JSON in ..."** - the file is not valid JSON; open it in an
+  editor with JSON linting to find the exact syntax error.
+- **Directory produced 0 environments** - the directory has no JSON
+  files directly inside it (subdirectories are not scanned recursively).
+
+## Status
+
+Core drift, stale-flag detection, and strict validation work end to end
+against fixture, example, and realistic multi-environment configs.
+Console, JSON, and Markdown report formats are supported, with optional
+file output via `--output`.
+
+![CI](https://github.com/aks-builds/flag-drift-audit/actions/workflows/ci.yml/badge.svg)
+![npm version](https://img.shields.io/npm/v/flag-drift-audit)

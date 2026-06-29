@@ -5,6 +5,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-06-30
+
+### Added
+
+- `action.yml` composite GitHub Action for reuse in other repos
+- Realistic 3-environment example fixtures under `examples/realistic/`
+- `npm publish --dry-run` verification step ahead of the real publish
+
+### Fixed
+
+- File output (`--output`) always ends with exactly one trailing newline
+
+### Changed
+
+- Internal cleanup of `src/drift.js`: unified deep-equal helper, no behavior change
+
 ## [0.7.0] - 2026-05-31
 
 ### Added

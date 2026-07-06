@@ -39,3 +39,11 @@ test("a flag exactly at the staleDays boundary counts as stale", () => {
   );
   assert.equal(stale.length, 1);
 });
+
+test("staleDays boundary check is independent of the local system timezone", () => {
+  const stale = detectStaleFlags(
+    { staging: { a: { lastModified: "2024-05-01T23:59:59Z" } } },
+    { staleDays: 30, now: "2024-06-01T00:00:01Z" }
+  );
+  assert.equal(stale.length, 1);
+});

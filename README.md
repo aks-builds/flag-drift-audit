@@ -108,3 +108,7 @@ file output via `--output`.
 
 ![CI](https://github.com/aks-builds/flag-drift-audit/actions/workflows/ci.yml/badge.svg)
 ![npm version](https://img.shields.io/npm/v/flag-drift-audit)
+
+## Tags
+
+`feature-flags` `devops` `cli` `config-drift` `release-engineering`

@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- `npm test` and `npm run test:coverage` now pass an explicit `test/*.test.js` glob instead of a bare directory, avoiding a `MODULE_NOT_FOUND` crash under Node 24's test runner
+
 ## [0.9.0] - 2026-06-30
 
 ### Added

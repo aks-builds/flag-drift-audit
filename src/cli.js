@@ -46,7 +46,18 @@ function runAudit(positionals, values, rc) {
   if (values["no-color"]) process.env.NO_COLOR = "1";
 
   const format = values.format ?? rc.format ?? "console";
-  const staleDays = values["stale-days"] !== undefined ? Number(values["stale-days"]) : rc.staleDays;
+
+  let staleDays = rc.staleDays;
+  if (values["stale-days"] !== undefined) {
+    const parsed = Number(values["stale-days"]);
+    if (Number.isNaN(parsed)) {
+      console.error(`Error: --stale-days must be a number, got "${values["stale-days"]}"`);
+      process.exitCode = 1;
+      return;
+    }
+    staleDays = parsed;
+  }
+
   const ignoreKeys = values["ignore-keys"]
     ? values["ignore-keys"].split(",").map((k) => k.trim()).filter(Boolean)
     : rc.ignoreKeys ?? [];

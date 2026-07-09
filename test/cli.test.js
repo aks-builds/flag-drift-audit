@@ -85,3 +85,9 @@ test("--output always ends the written file with exactly one trailing newline", 
   assert.ok(!written.endsWith("\n\n"));
   rmSync(outPath);
 });
+
+test("--stale-days rejects a non-numeric value instead of silently skipping staleness checks", () => {
+  const { code, stderr } = run(["--stale-days", "abc", "fixtures/staging.json", "fixtures/production.json"]);
+  assert.equal(code, 1);
+  assert.match(stderr, /--stale-days must be a number/);
+});

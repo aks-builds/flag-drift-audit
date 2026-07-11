@@ -35,10 +35,14 @@ function parseCliArgs(argv) {
 
 function writeOutput(output, outputPath) {
   const withNewline = output.endsWith("\n") ? output : `${output}\n`;
-  if (outputPath) {
-    writeFileSync(outputPath, withNewline);
-  } else {
+  if (!outputPath) {
     process.stdout.write(withNewline);
+    return;
+  }
+  try {
+    writeFileSync(outputPath, withNewline);
+  } catch (err) {
+    throw new Error(`Cannot write report to "${outputPath}": ${err.message}`);
   }
 }
 
@@ -91,7 +95,13 @@ function runAudit(positionals, values, rc) {
   const drift = compareEnvironments(environments, { ignoreKeys });
   const stale = detectStaleFlags(environments, { staleDays });
   const report = { ...drift, stale };
-  writeOutput(formatReport(report, format), values.output);
+  try {
+    writeOutput(formatReport(report, format), values.output);
+  } catch (err) {
+    console.error(err.message);
+    process.exitCode = 1;
+    return;
+  }
 
   const hasDrift = drift.missing.length > 0 || drift.valueDrift.length > 0;
   if (values["fail-on-drift"] && hasDrift) {

@@ -98,6 +98,8 @@ flag-drift-audit ./flag-exports/
   editor with JSON linting to find the exact syntax error.
 - **Directory produced 0 environments** - the directory has no JSON
   files directly inside it (subdirectories are not scanned recursively).
+- **"Cannot write report to ..."** - the `--output` path's parent
+  directory does not exist; create it before running the command.
 
 ## Status
 

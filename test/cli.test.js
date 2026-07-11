@@ -91,3 +91,9 @@ test("--stale-days rejects a non-numeric value instead of silently skipping stal
   assert.equal(code, 1);
   assert.match(stderr, /--stale-days must be a number/);
 });
+
+test("--output to a path in a nonexistent directory prints a clean error instead of a stack trace", () => {
+  const { code, stderr } = run(["--output", "no-such-dir/out.json", "fixtures/staging.json", "fixtures/production.json"]);
+  assert.equal(code, 1);
+  assert.match(stderr, /Cannot write report/);
+});

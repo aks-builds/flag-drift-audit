@@ -37,6 +37,13 @@ See `examples/` for worked comparisons with checked-in expected output,
 including a realistic multi-flag, multi-environment scenario in
 `examples/realistic/`.
 
+## Example output
+
+Console report for `fixtures/staging.json`, `fixtures/production.json`, and
+`fixtures/development.json` compared together:
+
+![flag-drift-audit console report showing missing flags, value drift, and stale flags](docs/screenshot.png)
+
 ## Options
 
 | Flag | Description |

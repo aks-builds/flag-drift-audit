@@ -15,6 +15,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `--stale-days` now rejects non-numeric values with a clear error instead of silently disabling lastModified-based staleness checks
 - `--output` to a path in a nonexistent directory now prints a clean error instead of an uncaught ENOENT stack trace
 
+### Changed
+
+- package.json now lists an explicit `files` allowlist alongside `.npmignore` for a leaner npm tarball
+
 ## [0.9.0] - 2026-06-30
 
 ### Added

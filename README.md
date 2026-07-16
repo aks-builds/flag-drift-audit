@@ -110,10 +110,10 @@ flag-drift-audit ./flag-exports/
 
 ## Status
 
-Core drift, stale-flag detection, and strict validation work end to end
-against fixture, example, and realistic multi-environment configs.
-Console, JSON, and Markdown report formats are supported, with optional
-file output via `--output`.
+1.0.0: the CLI surface is stable. Drift, stale-flag detection, and strict
+validation work end to end against fixture, example, and realistic
+multi-environment configs, with console, JSON, and Markdown report formats
+and optional file output via `--output`.
 
 ![CI](https://github.com/aks-builds/flag-drift-audit/actions/workflows/ci.yml/badge.svg)
 ![npm version](https://img.shields.io/npm/v/flag-drift-audit)

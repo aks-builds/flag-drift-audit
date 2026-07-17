@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "Compare feature-flag JSON exports across environments and report drift.",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aks-builds/flag-drift-audit.git"
+  },
   "main": "src/cli.js",
   "bin": {
     "flag-drift-audit": "./bin/flag-drift-audit.js"

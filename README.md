@@ -1,4 +1,21 @@
-# flag-drift-audit
+<div align="center">
+
+# 🚩 flag-drift-audit
+
+**Diff feature-flag exports across environments to catch missing flags, value drift, and stale flags.**
+
+[![CI](https://github.com/aks-builds/flag-drift-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/aks-builds/flag-drift-audit/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/flag-drift-audit)](https://www.npmjs.com/package/flag-drift-audit)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CodeQL](https://github.com/aks-builds/flag-drift-audit/actions/workflows/codeql.yml/badge.svg)](https://github.com/aks-builds/flag-drift-audit/actions/workflows/codeql.yml)
+
+![flag-drift-audit console report showing missing flags, value drift, and stale flags](docs/screenshot.png)
+
+*A real capture of `flag-drift-audit` run against this repo's own `fixtures/staging.json`, `fixtures/production.json`, and `fixtures/development.json` exports.*
+
+</div>
+
+## Why flag-drift-audit
 
 Multi-environment feature-flag setups drift silently: a flag gets added in
 staging and forgotten in production, a rollout percentage gets bumped in one
@@ -36,13 +53,6 @@ node bin/flag-drift-audit.js ./flag-exports/
 See `examples/` for worked comparisons with checked-in expected output,
 including a realistic multi-flag, multi-environment scenario in
 `examples/realistic/`.
-
-## Example output
-
-Console report for `fixtures/staging.json`, `fixtures/production.json`, and
-`fixtures/development.json` compared together:
-
-![flag-drift-audit console report showing missing flags, value drift, and stale flags](docs/screenshot.png)
 
 ## Options
 
@@ -108,15 +118,10 @@ flag-drift-audit ./flag-exports/
 - **"Cannot write report to ..."** - the `--output` path's parent
   directory does not exist; create it before running the command.
 
-## Status
-
 1.0.0: the CLI surface is stable. Drift, stale-flag detection, and strict
 validation work end to end against fixture, example, and realistic
 multi-environment configs, with console, JSON, and Markdown report formats
 and optional file output via `--output`.
-
-![CI](https://github.com/aks-builds/flag-drift-audit/actions/workflows/ci.yml/badge.svg)
-![npm version](https://img.shields.io/npm/v/flag-drift-audit)
 
 ## Tags
 

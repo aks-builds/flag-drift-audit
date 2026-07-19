@@ -123,6 +123,114 @@ validation work end to end against fixture, example, and realistic
 multi-environment configs, with console, JSON, and Markdown report formats
 and optional file output via `--output`.
 
+## Real test run
+
+A genuine, passing `npm test` run against this repo (61 tests, 0 failures).
+A few lines in the middle are the CLI's own error/validation messages -
+intentionally printed by tests that exercise those error paths, not test
+failures:
+
+```
+$ npm test
+
+> flag-drift-audit@1.0.0 test
+> node --test test/*.test.js
+
+Error: provide at least two environment JSON files (or directories) to compare.
+Argument error: Unknown option '--bogus-flag'. To specify a positional argument starting with a '-', place it at the end of the command after '--', as in '-- "--bogus-flag"
+Error: provide at least two environment JSON files (or directories) to compare.
+Strict validation failed:
+  - [bad-rollout] Flag "broken" has an out-of-range rollout: -50 (expected 0-100)
+Error: --stale-days must be a number, got "abc"
+Cannot write report to "no-such-dir/out.json": ENOENT: no such file or directory, open 'no-such-dir/out.json'
+✔ exits 0 when there is no drift (134.7035ms)
+✔ exits 2 when --fail-on-drift is set and drift exists (143.5886ms)
+✔ exits 1 when fewer than two files are provided (147.7734ms)
+✔ reports a clear argument error for an unknown flag (147.8302ms)
+✔ markdown format produces a report starting with a top-level heading (164.3805ms)
+✔ prints a descriptive error when only one environment is provided (157.2349ms)
+✔ --strict exits 1 when a config file has an out-of-range rollout (166.2065ms)
+✔ --strict exits 1 and reports the offending flag for an invalid rollout (157.0637ms)
+✔ --output writes the report to a file instead of stdout (154.2476ms)
+✔ --version prints the version from package.json (150.7247ms)
+✔ -v is a shorthand alias for --version (156.3087ms)
+✔ --output always ends the written file with exactly one trailing newline (161.4177ms)
+✔ --stale-days rejects a non-numeric value instead of silently skipping staleness checks (150.5357ms)
+✔ --output to a path in a nonexistent directory prints a clean error instead of a stack trace (154.4648ms)
+✔ returns empty object when no .flagdriftrc exists (1.7254ms)
+✔ loads staleDays and ignoreKeys from .flagdriftrc (3.3132ms)
+✔ detects a flag missing from one environment (2.0438ms)
+✔ reports no missing flags when environments match (1.0637ms)
+✔ detects value drift when rollout percentage differs (0.2217ms)
+✔ no value drift when definitions match (0.1544ms)
+✔ does not crash when an environment has an empty flag set (0.1302ms)
+✔ supports comparing three or more environments at once (0.2156ms)
+✔ --ignore-keys equivalent: opts.ignoreKeys excludes fields from drift comparison (0.1838ms)
+✔ an environment with zero flags only produces missing entries, no crash (0.1126ms)
+✔ nested rollout objects with the same keys in different order are not drift (0.193ms)
+✔ nested rollout objects with different values are drift (0.2396ms)
+✔ examples fixtures produce the checked-in sample-report.md snapshot (15.0651ms)
+✔ examples fixtures produce the checked-in expected markdown report (29.6244ms)
+✔ help text documents the core flags (0.7056ms)
+✔ full N-way audit combines drift, stale, and ignore-keys in one pass (11.7916ms)
+✔ resolveInputPaths expands a directory into its .json files (2.1502ms)
+✔ loadEnvironments accepts a directory argument (6.4195ms)
+✔ resolveInputPaths returns an empty list for a directory with no JSON files (1.234ms)
+✔ loadEnvironmentConfig reads flags and derives env name (2.8298ms)
+✔ loadEnvironments keys by environment name (3.3109ms)
+✔ throws a clear error for malformed JSON (1.7311ms)
+✔ throws a clear error for a missing file (0.2548ms)
+✔ fixture files parse regardless of checkout line-ending normalization (1.182ms)
+✔ gives a clear error (not a stack trace) when a path does not exist at all (0.2568ms)
+✔ a full audit against the realistic 3-env fixtures finds the expected drift shape (8.9291ms)
+✔ output contains no ANSI escapes when NO_COLOR is set (98.4974ms)
+✔ --no-color flag suppresses ANSI escapes (82.8239ms)
+✔ formatConsole mentions missing and drifted flags (1.7847ms)
+✔ formatJson round-trips the report shape (0.7805ms)
+✔ formatMarkdown renders tables for missing and drifted flags (0.2582ms)
+✔ formatReport dispatches on format name (0.2011ms)
+✔ formatConsole ends with a one-line summary of counts (0.3105ms)
+✔ formatMarkdown renders one table row per environment for a drifted flag (0.1489ms)
+✔ formatMarkdown escapes pipe characters that appear in flag or env names (0.1495ms)
+✔ flags marked unused are reported as stale (0.9351ms)
+✔ flags older than staleDays are reported as stale (0.1641ms)
+✔ recently modified flags are not stale (0.0978ms)
+✔ ignores an invalid lastModified string instead of throwing (0.9079ms)
+✔ a flag exactly at the staleDays boundary counts as stale (0.197ms)
+✔ staleDays boundary check is independent of the local system timezone (0.1221ms)
+✔ flags a negative rollout percentage as invalid (0.7563ms)
+✔ flags a rollout percentage above 100 as invalid (0.1555ms)
+✔ accepts a valid rollout percentage (0.0924ms)
+✔ validateEnvironment prefixes errors with the environment name (0.2876ms)
+✔ rejects a flag definition that is not an object (0.3358ms)
+✔ validateEnvironments aggregates errors across all environments (0.3686ms)
+ℹ tests 61
+ℹ suites 0
+ℹ pass 61
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2313.1408
+```
+
+## Example data used in this README
+
+The hero screenshot above compares three mock environment exports checked
+into `fixtures/`. Here is `fixtures/staging.json`, the smallest of the
+three - a realistic shape for what most flag providers let you download:
+
+```json
+{
+  "flags": {
+    "new-checkout-flow": { "default": true, "rollout": 100, "lastModified": "2025-08-20" },
+    "dark-mode": { "default": true, "rollout": 100, "lastModified": "2025-06-01" },
+    "beta-search": { "default": false, "rollout": 25, "lastModified": "2025-09-01" },
+    "legacy-cart-v1": { "default": false, "rollout": 0, "unused": true, "lastModified": "2024-11-02" }
+  }
+}
+```
+
 ## Tags
 
 `feature-flags` `devops` `cli` `config-drift` `release-engineering`

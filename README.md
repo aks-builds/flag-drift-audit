@@ -9,6 +9,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![CodeQL](https://github.com/aks-builds/flag-drift-audit/actions/workflows/codeql.yml/badge.svg)](https://github.com/aks-builds/flag-drift-audit/actions/workflows/codeql.yml)
 
+<img src="docs/how-it-works.png" width="900" alt="How flag-drift-audit works: load environments, optionally validate flag shapes with --strict, run two detection passes (missing/value-drift flags and stale flags), merge into one report, then format it as console, JSON, or markdown output" />
+
 ![flag-drift-audit console report showing missing flags, value drift, and stale flags](docs/screenshot.png)
 
 *A real capture of `flag-drift-audit` run against this repo's own `fixtures/staging.json`, `fixtures/production.json`, and `fixtures/development.json` exports.*
